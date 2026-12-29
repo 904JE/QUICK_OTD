@@ -192,6 +192,11 @@
         </tr>
 
         <tr>
+          <td class="line-num"></td>
+          <td>BUYER ZIP CODE: <input type="text" id="buyer-zip" class="rate-input" maxlength="5" inputmode="numeric" placeholder="32256" style="width:70px"> <span id="zip-county" style="font-size:11px; color:#666;"></span></td>
+          <td class="amount-col"></td>
+        </tr>
+        <tr>
           <td colspan="3" class="tax-info">
             Taxes calculated on Taxable Amount: <span id="taxable-display">$0.00</span>
             <span style="font-size:10px; color:#777;">(Sales Price + Fees + Products)</span>
@@ -364,6 +369,46 @@
     });
   }
 
+const FL_ZIP5={"32003":["Clay",1.5],"32009":["Nassau",1],"32011":["Nassau",1],"32033":["St. Johns",0.5],"32034":["Nassau",1],"32040":["Baker",1],"32043":["Clay",1.5],"32046":["Nassau",1],"32063":["Baker",1],"32065":["Clay",1.5],"32068":["Clay",1.5],"32073":["St. Johns",0.5],"32078":["St. Johns",0.5],"32079":["St. Johns",0.5],"32080":["St. Johns",0.5],"32081":["St. Johns",0.5],"32082":["St. Johns",0.5],"32084":["St. Johns",0.5],"32086":["St. Johns",0.5],"32087":["Baker",1],"32091":["Bradford",1],"32092":["St. Johns",0.5],"32095":["St. Johns",0.5],"32097":["Nassau",1],"32110":["Flagler",1],"32112":["Putnam",1],"32131":["Putnam",1],"32136":["Flagler",1],"32137":["Flagler",1],"32139":["Putnam",1],"32142":["Flagler",1],"32148":["Putnam",1],"32157":["Putnam",1],"32164":["Flagler",1],"32177":["Putnam",1],"32189":["Putnam",1],"32259":["St. Johns",0.5],"32656":["Clay",1.5],"32703":["Orange",0.5],"32709":["Orange",0.5],"32751":["Orange",0.5],"32789":["Orange",0.5],"33040":["Monroe",1.5],"33042":["Monroe",1.5],"33043":["Monroe",1.5],"33050":["Monroe",1.5],"33051":["Monroe",1.5],"33052":["Monroe",1.5],"33070":["Monroe",1.5],"33523":["Pasco",1],"33525":["Pasco",1],"33540":["Pasco",1],"33541":["Pasco",1],"33542":["Pasco",1],"33543":["Pasco",1],"33544":["Pasco",1],"33545":["Pasco",1],"33576":["Pasco",1],"33597":["Pasco",1],"33825":["Highlands",1.5],"33870":["Highlands",1.5],"33871":["Highlands",1.5],"33872":["Highlands",1.5],"33873":["Highlands",1.5],"33874":["Highlands",1.5],"33875":["Highlands",1.5],"33876":["Highlands",1.5],"33946":["Charlotte",1],"33947":["Charlotte",1],"33948":["Charlotte",1],"33949":["Charlotte",1],"33950":["Charlotte",1],"33952":["Charlotte",1],"33953":["Charlotte",1],"33954":["Charlotte",1],"33980":["Charlotte",1],"33981":["Charlotte",1],"33982":["Charlotte",1],"33983":["Charlotte",1],"34133":["Lee",0.5],"34134":["Lee",0.5],"34135":["Lee",0.5],"34428":["Citrus",0],"34429":["Citrus",0],"34434":["Citrus",0],"34436":["Citrus",0],"34442":["Hernando",0.5],"34446":["Hernando",0.5],"34449":["Hernando",0.5],"34450":["Citrus",0],"34451":["Citrus",0],"34452":["Citrus",0],"34453":["Citrus",0],"34461":["Citrus",0],"34465":["Citrus",0],"34487":["Levy",1],"34498":["Levy",1],"34606":["Hernando",0.5],"34607":["Hernando",0.5],"34608":["Hernando",0.5],"34609":["Hernando",0.5],"34610":["Hernando",0.5],"34613":["Hernando",0.5],"34614":["Hernando",0.5],"34711":["Lake",1],"34714":["Lake",1],"34715":["Lake",1],"34734":["Orange",0.5],"34736":["Lake",1],"34737":["Lake",1],"34738":["Lake",1],"34748":["Lake",1],"34753":["Lake",1],"34756":["Lake",1],"34757":["Lake",1],"34759":["Lake",1],"34760":["Orange",0.5],"34761":["Lake",1],"34762":["Lake",1],"34777":["Lake",1],"34778":["Lake",1],"34779":["Lake",1],"34784":["Lake",1],"34785":["Lake",1],"34786":["Orange",0.5],"34787":["Orange",0.5],"34788":["Lake",1],"34789":["Lake",1],"34797":["Lake",1],"34957":["Martin",0.5],"34958":["Martin",0.5],"34990":["Martin",0.5],"34991":["Martin",0.5],"34992":["Martin",0.5],"34994":["Martin",0.5],"34995":["Martin",0.5],"34996":["Martin",0.5],"34997":["Martin",0.5]};
+const FL_ZIP3={"320":["Clay/Duval area",1.5],"321":["Volusia",0.5],"322":["Duval",1.5],"323":["Leon",1.5],"324":["Bay",1],"325":["Escambia",1.5],"326":["Alachua",1.5],"327":["Seminole",1],"328":["Orange",0.5],"329":["Brevard",1],"330":["Miami-Dade",1],"331":["Miami-Dade",1],"332":["Miami-Dade",1],"333":["Broward",1.25],"334":["Palm Beach",0.5],"335":["Hillsborough",1.5],"336":["Hillsborough",1.5],"337":["Pinellas",1],"338":["Polk",1],"339":["Lee",0.5],"341":["Collier",0],"342":["Sarasota/Manatee",1],"344":["Marion",1.5],"346":["Pasco",1],"347":["Osceola",1.5],"349":["St. Lucie",1]};
+
+// Neighboring-state vehicle tax by ZIP prefix: [label, stateRate, countyRate, cap]
+// GA TAVT 7%, SC IMF 5% capped $500 (put in county field so cap applies),
+// NC highway use tax 3%, AL 2% state (county extra), TN 7% state (local
+// extra), MS 5%, VA 4.15%, TX 6.25%.
+function stateZipTax(zip){
+  const p3=parseInt(zip.slice(0,3),10);
+  if((p3>=300&&p3<=319)||p3===398||p3===399)return["Georgia TAVT 7%",7,0,0];
+  if(p3>=290&&p3<=299)return["South Carolina 5% cap $500",0,5,500];
+  if(p3>=270&&p3<=289)return["North Carolina HUT 3%",3,0,0];
+  if(p3>=350&&p3<=369)return["Alabama 2% state + county",2,0,0];
+  if(p3>=370&&p3<=385)return["Tennessee 7% state + local",7,0,0];
+  if(p3>=386&&p3<=397)return["Mississippi 5%",5,0,0];
+  if(p3===201||(p3>=220&&p3<=246))return["Virginia 4.15%",4.15,0,0];
+  if((p3>=750&&p3<=799)||p3===885)return["Texas 6.25%",6.25,0,0];
+  return null;
+}
+  function applyBuyerZip(){
+    var zip=document.getElementById('buyer-zip').value.trim();
+    var lbl=document.getElementById('zip-county');
+    if(zip.length<5){lbl.textContent='';return;}
+    var hit=FL_ZIP5[zip]||FL_ZIP3[zip.slice(0,3)];
+    if(!hit){
+      var st=stateZipTax(zip);
+      if(!st){lbl.textContent='not covered — set rates manually';return;}
+      document.getElementById('state-rate').value=st[1].toFixed(4);
+      document.getElementById('county-rate').value=st[2].toFixed(4);
+      document.getElementById('county-cap').value=st[3].toFixed(2);
+      lbl.textContent=st[0];
+      calculateInvoice();return;
+    }
+    document.getElementById('state-rate').value='6.0000';
+    document.getElementById('county-rate').value=hit[1].toFixed(4);
+    document.getElementById('county-cap').value=(hit[1]*50).toFixed(2);
+    lbl.textContent=hit[0]+' Co. '+hit[1]+'%';
+    calculateInvoice();
+  }
+  document.getElementById('buyer-zip').addEventListener('input', applyBuyerZip);
   function calculateInvoice() {
     const line1_salesPrice = getVal('line1');
     const line13_preDelivery = getVal('line13');
